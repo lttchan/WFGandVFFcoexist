@@ -8,7 +8,8 @@ Read in this order:
 2. `REPO-MAP.md`
 3. `RENDERER-CARD.md`
 4. `VVF-INTEROP.md`
-5. `source/BoundaryClip.java`
+5. `shader/WFG-SHADER-CONTRACT.txt`
+6. `source/BoundaryClip.java`
 6. `source/PackGatherBoundaryPatch.java`
 7. `evidence/`
 8. `reference/VVF-BYTECODE-FINDINGS.txt`
@@ -44,3 +45,5 @@ The intended design is narrower:
 The exact tested coexistence result is Visual Fixes ON, wall-mounted alignment ON, Visual Fixes Model Clipping OFF, WFG Java ON, WFG shader ON.
 
 An LLM can use these files to trace why the data has to be produced in Java, preserved through Recipe.Op.card, copied into the final instance record, and interpreted by the shader.
+
+If this behavior is implemented directly inside Visual Fixes, several WFG-specific pieces would likely disappear. A native implementation would not need a separate WFG mod, WFG marker/tag convention, separate WFG shaderpack, or the extra WFG card-finalization/instance-transfer machinery if Visual Fixes can extend its existing card and shader path directly. The important part to preserve is the renderer behavior and object-class exclusions, not the exact WFG architecture.
