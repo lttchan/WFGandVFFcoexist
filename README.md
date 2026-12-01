@@ -108,6 +108,12 @@ Start with README.md, then:
 
 For LLM-assisted review, see LLM-GUIDE.md.
 
+## License
+
+Original WFG material in this repository is released under the **0BSD license**. You may copy it, modify it, redistribute it, or incorporate it directly into Viewpoint Visual Fixes or another project, with or without a fee. **No attribution or credit is required.** See [LICENSE](LICENSE).
+
+This permission applies to the original material in this repository, not third-party binaries, assets, trademarks, or code that may be referenced but is not included here. Those remain subject to their respective rights and licenses.
+
 ## Reference only
 
 The code and evidence here are provided so the renderer behavior and compatibility problem can be inspected. This repository is not intended to be a supported standalone mod release.
