@@ -36,6 +36,14 @@ The test used:
 
 This is a vertex-position clamp, not a generic fragment discard.
 
+## Explanation if you do not already understand the Viewpoint default shaders
+
+The boundary card and the shader use the same tile-local X/Z rectangle, but the relevant Viewpoint vertex position uses the opposite sign convention. The `-v.pos.x` / `-v.pos.z` conversion puts the model position into the same frame as the card before the clamp.
+
+After clamping, the signs are inverted again when `v.pos.x/z` are written back. Nothing is being rotated or translated here; the shader is only converting between the two local sign conventions.
+
+The WFG shader contract is intentionally describing only the changed behavior. It is not intended to reproduce the full Viewpoint/Vivid shader source.
+
 ## Why the tag matters
 
 Visual Fixes also decodes the same instance slots and can activate its own model-clipping fragment logic from the same tag bits.
@@ -47,3 +55,7 @@ That separation is what made the tested coexistence configuration stable after t
 ## Fragment debug
 
 The WFG development shader also contains an optional `WFG_CLIP_DEBUG` path that can tint/debug the active clip rectangle. The final runtime test used debug disabled.
+
+## Native integration note
+
+If Visual Fixes implements the behavior directly, the WFG-specific marker, tag-0 ownership convention, separate WFG shaderpack, and most of the extra handoff code are likely unnecessary. The simpler design would be to extend Visual Fixes' existing card creation and shader path so ordinary single-square replacement models receive the correct PZ-derived boundary rectangle, while preserving the existing wall-mounted/group/multitile exclusions and specialized handling.
