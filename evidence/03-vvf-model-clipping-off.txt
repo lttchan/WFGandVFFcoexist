@@ -1,0 +1,29 @@
+# Evidence 03 — Visual Fixes Model Clipping OFF
+
+This is the decisive before/after test.
+
+### Visual Fixes Model Clipping ON
+
+    FINAL_KEEP_VF sprite=appliances_cooking_01_3
+    reason=footprint-card
+    card=[1.0,2.0,7.0,7.99,len=5]
+
+### Visual Fixes Model Clipping OFF
+
+Visual Fixes remained enabled and wall-mounted alignment remained enabled.
+
+    FINAL_APPLIED sprite=appliances_cooking_01_3
+    finalCard=[-1000000.0,1000000.0,-1000000.0,7.99,len=5]
+
+Then:
+
+    INSTANCE_CARD ... tag=0
+    landed[minX,maxX,minZ,maxZ]=
+    -1000000.0/t0,
+    1000000.0/t0,
+    -1000000.0/t0,
+    7.989998/t0
+
+The same north-facing oven then clipped correctly against the south wall.
+
+Conclusion: the tested coexistence configuration requires Visual Fixes Model Clipping OFF when the WFG shaderpack is active, while Visual Fixes wall-mounted prop alignment remains ON.
