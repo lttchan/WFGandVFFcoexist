@@ -1,0 +1,49 @@
+# WFG shader contract
+
+This file documents the WFG-specific shader logic without redistributing a complete copied Viewpoint/Vivid shader base.
+
+## Instance-card decode
+
+Viewpoint model instances carry four boundary values in slots 10..13. WFG reserves the low three mantissa bits as a tag.
+
+WFG-owned cards use tag 0 on all four values, but only when at least one bound is non-zero/open.
+
+Conceptually:
+
+    bits = floatBitsToInt(instanceValue)
+    tag  = bits & 7
+    bound = intBitsToFloat(bits & ~7)
+
+WFG enables its clamp when all four tags are zero and the combined boundary bits are non-zero.
+
+## Vertex clamp
+
+The final tested clamp logic is equivalent to:
+
+    vec2 lxz = clamp(
+        vec2(-v.pos.x, -v.pos.z),
+        v.clipBounds.xz + vec2(WFG_CLIP_INSET),
+        v.clipBounds.yw - vec2(WFG_CLIP_INSET)
+    );
+
+    v.pos.x = -lxz.x;
+    v.pos.z = -lxz.y;
+
+The test used:
+
+    WFG_CLIP_CLAMP=1
+    WFG_CLIP_INSET=0.0001
+
+This is a vertex-position clamp, not a generic fragment discard.
+
+## Why the tag matters
+
+Visual Fixes also decodes the same instance slots and can activate its own model-clipping fragment logic from the same tag bits.
+
+The WFG Java side stores `card[4] = -4.0f`, which makes the Visual Fixes tag calculation resolve to 0. The WFG shader then interprets that tag-0/nonzero-bound pattern as its own card.
+
+That separation is what made the tested coexistence configuration stable after the remaining Visual Fixes Model Clipping feature was disabled.
+
+## Fragment debug
+
+The WFG development shader also contains an optional `WFG_CLIP_DEBUG` path that can tint/debug the active clip rectangle. The final runtime test used debug disabled.
