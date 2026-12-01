@@ -10,6 +10,12 @@ The Java files under `source/` are copied from the final WFG `main` implementati
 
 The code is published here because it is the user's own experimental implementation and is being provided for inspection by the Viewpoint / Visual Fixes author.
 
+## License for original material
+
+Original WFG code, shader logic, documentation, and evidence notes authored for this repository are released under the 0BSD license in `LICENSE`. They may be reused, modified, redistributed, or incorporated into Visual Fixes without attribution or credit.
+
+This does not grant rights to third-party binaries, assets, trademarks, or source code that are not included here. Referenced projects retain their own licensing and ownership.
+
 ## Derived evidence
 
 Files under `evidence/` are sanitized notes derived from local runtime logs. They intentionally omit private Windows paths, account names, save identifiers, and unrelated debug noise.
