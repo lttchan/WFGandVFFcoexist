@@ -1,0 +1,7 @@
+# Evidence 02 — tag-0 Visual Fixes coexistence
+
+With the WFG marker changed so the Visual Fixes tag calculation produced tag 0, WFG cards reached the instance buffer as tag 0.
+
+The key observation was that this prevented Visual Fixes' own injected model-clipping shader path from activating on WFG-owned cards.
+
+This removed one source of directional interference, but the remaining south-wall oven still exposed a separate Visual Fixes Model Clipping conflict.
