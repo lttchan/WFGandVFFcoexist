@@ -1,0 +1,13 @@
+# Evidence 04 — orientation summary
+
+The controlled oven corpus was used to test different wall orientations.
+
+Observed successful WFG boundary results included:
+
+- north wall: finite max-Z boundary
+- west wall: finite min-X boundary
+- west+north corner: finite min-X and min-Z boundaries
+
+The remaining south-wall / north-facing oven was the important conflict case. Visual Fixes generated a five-value footprint card for it. Disabling only Visual Fixes Model Clipping allowed WFG to write the expected open/min/max boundary card and the model clipped correctly.
+
+Do not read this as a universal claim about every furniture model. The tested scope is ordinary single-square replacement models.
