@@ -45,8 +45,11 @@ Important implementation details:
 
 - PackGather.place supplies tile-center coordinates in the relevant mesh-local frame, so the tile corner is derived with floor(placeX) / floor(placeY).
 - Boundary order is [minX, maxX, minZ, maxZ].
+- At Recipe.model exit, WFG associates the candidate with the current last entry in Recipe.models in the tested Viewpoint path.
 - Viewpoint's Cook$Cooker.models() clears the four boundary slots during model-instance construction, so writing Recipe.Op.card alone is insufficient.
+- Before slot transfer, WFG sorts model operations by the same model-OBJ-path ordering used by Viewpoint.
 - The final handoff copies the card into instance slots 10 through 13.
+- The shader-specific behavior is documented separately in `shader/WFG-SHADER-CONTRACT.txt`, including the local-coordinate sign conversion used by the clamp.
 - WFG uses a tag-0 ownership marker so Visual Fixes' injected model-clipping path does not treat WFG cards as an active Visual Fixes clipping card.
 
 ## Why Visual Fixes Model Clipping is OFF
@@ -62,6 +65,22 @@ The tested safe coexistence division of responsibility is:
 This is intentional. Wall-mounted props such as lamps are a different class of object and may intentionally cross the wall plane. Applying the generic furniture clamp to them can distort them.
 
 The repository contains the runtime evidence for the final north-facing oven test where disabling only Visual Fixes Model Clipping changed the card ownership and fixed the remaining bad orientation.
+
+## What a native Visual Fixes implementation could simplify
+
+WFG is an experiment showing the renderer behavior, not a recommendation that Visual Fixes should reproduce the same architecture.
+
+If this behavior is merged directly into Visual Fixes, the implementation could likely be much simpler because Visual Fixes already owns the model-clipping path, instance-card transfer, shader integration, and object-class decisions. The WFG-specific Java bridge, tag marker, separate shaderpack, and duplicate card/instance handoff would likely no longer be necessary.
+
+The important pieces to preserve are:
+
+- the PZ-derived four-sided boundary rectangle
+- the tile-center-to-tile-corner conversion
+- the ordinary single-square object scope
+- the exclusions for wall-mounted/structural/multi-tile/self-barrier cases
+- the tested vertex clamp behavior
+
+The exact native implementation is left to Visual Fixes.
 
 ## Scope
 
@@ -82,9 +101,10 @@ Start with README.md, then:
 1. REPO-MAP.md
 2. RENDERER-CARD.md
 3. VVF-INTEROP.md
-4. source/BoundaryClip.java
-5. source/PackGatherBoundaryPatch.java
-6. evidence/ files
+4. shader/WFG-SHADER-CONTRACT.txt
+5. source/BoundaryClip.java
+6. source/PackGatherBoundaryPatch.java
+7. evidence/ files
 
 For LLM-assisted review, see LLM-GUIDE.md.
 
