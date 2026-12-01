@@ -1,0 +1,9 @@
+name=WFG Viewpoint Boundary Clip
+id=WFGViewpointBoundaryClip
+description=Adds PZ wall-boundary clipping to ordinary single-square Viewpoint replacement models.
+require=\ZombieBuddy,\Viewpoint
+javaJarFile=media/java/client/WFGViewpointBoundaryClip.jar
+javaPkgName=com.wfg.boundaryclip
+ZBVersionMin=2.3.0
+versionMin=42.22
+versionMax=42.22
