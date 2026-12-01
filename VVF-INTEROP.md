@@ -44,7 +44,23 @@ and then:
 
 The oven then clipped correctly against the south wall.
 
-This was captured in the same runtime session before and after disabling only Visual Fixes Model Clipping, making it the strongest evidence for the final coexistence configuration.
+This was captured in the same runtime session before and after disabling only Visual Fixes Model Clipping, making it the strongest evidence for the final coexistence configuration. A compact sanitized excerpt is also in `evidence/05-before-after-excerpt.txt`.
+
+## Why a native Visual Fixes implementation would be simpler
+
+The WFG repository is deliberately showing the mechanism, not prescribing the final architecture.
+
+If Visual Fixes implements the boundary behavior itself, it already owns the card producer, model-instance transfer, shader integration, and wall-mounted/model-class decisions. In that case, the likely result is substantially simpler:
+
+- no separate WFG Java mod
+- no WFG marker/tag convention
+- no separate WFG shaderpack
+- no second Recipe.Op.card finalizer
+- no separate WFG instance-transfer hook
+
+Instead, Visual Fixes could extend its existing model-clipping path to supply the PZ-derived boundary rectangle to the appropriate ordinary single-square models while leaving WallProps, GroupClip, FootprintClip, and other specialized paths intact.
+
+That is a design direction, not a claim about the exact code change required.
 
 ## Division of responsibility
 
