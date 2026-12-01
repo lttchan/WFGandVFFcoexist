@@ -1,0 +1,47 @@
+# Visual Fixes bytecode findings
+
+These notes are derived from inspection of the installed Viewpoint Visual Fixes 0.10.5 bytecode. The full binary is not included.
+
+Relevant classes observed:
+
+- `boundaryfix.Clipping`
+- `boundaryfix.FootprintClip`
+- `boundaryfix.GroupClip`
+- `boundaryfix.ModelHook`
+- `boundaryfix.MountMath`
+- `boundaryfix.PackObjectHook`
+- `boundaryfix.WallProps`
+
+## Model hook order
+
+The model hook calls wall-mounted alignment first and model clipping second:
+
+    ModelHook.exit
+      -> WallProps.align
+      -> Clipping.model
+
+## Clipping paths
+
+`Clipping.model` tries GroupClip first, then FootprintClip, then the ordinary bounds path.
+
+FootprintClip can therefore produce a five-value card before the generic bounds path is used.
+
+## Instance handling
+
+`Clipping.instances` sorts model operations by model OBJ path, reads `card`, converts the fifth value when present into a tag, and writes the four boundary values into instance slots 10..13.
+
+## Interop implication
+
+WFG cannot safely assume that every five-value card is semantically "just WFG." The fifth value can carry Visual Fixes ownership/type information.
+
+The WFG experiment therefore used an explicit marker:
+
+    card[4] = -4.0f
+
+Visual Fixes' tag formula produces tag 0 from that value. The WFG shader then recognizes the all-zero tag pattern with non-zero bounds as WFG-owned.
+
+This keeps Visual Fixes' injected clipping path from applying another discard to the same geometry.
+
+## Important limitation
+
+The coexistence result in this repository is not "both model-clipping systems on." The tested solution leaves Visual Fixes Model Clipping OFF and retains Visual Fixes wall-mounted alignment.
