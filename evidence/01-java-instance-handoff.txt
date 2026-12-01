@@ -1,0 +1,17 @@
+# Evidence 01 — Java instance handoff
+
+Earlier runtime diagnostics showed that the WFG card survived all the way to the final Viewpoint instance buffer.
+
+Representative E-wall oven:
+
+    card=[-1000000.0,5.99,-1000000.0,1000000.0,len=5]
+    tag=7
+    landed[minX,maxX,minZ,maxZ]=
+    -1000000.0/t7,
+    5.989998/t7,
+    -1000000.0/t7,
+    1000000.0/t7
+
+The old tag-7 run was useful because it proved the Java transfer was not being lost between Recipe.Op.card and the instance record.
+
+The final implementation later moved WFG ownership to tag 0 so Visual Fixes' injected model clipping would not also interpret the same card.
